@@ -3,7 +3,7 @@
 Final project for **Stochastic Processes and Sampling Techniques for Reinforcement Learning** (Korea University).
 A PPO stock-trading agent trained against the official FinRL `StockTradingEnv`, hardened for **out-of-sample robustness** rather than in-sample return.
 
-> **Result (week-2 leaderboard): 2nd place — cumulative reward 6.655.**
+> **Result: 1st place — cumulative reward 6.655** (FinRL Contest 2025 Task 1, course leaderboard).
 > Selected model `union_rs_minimax` validation metrics: worst-yearly-return **+26.3%**, mean-yearly-return **+70.6%**, mean-yearly Sharpe **2.44** (best checkpoint at 850k/1.2M steps).
 
 ## Approach
