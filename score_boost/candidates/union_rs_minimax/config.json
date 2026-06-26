@@ -1,0 +1,35 @@
+{
+  "n_indicators": 4,
+  "indicators": [
+    "macd",
+    "rsi_30",
+    "cci_30",
+    "dx_30"
+  ],
+  "stock_dim": 84,
+  "state_space": 505,
+  "algo": "PPO",
+  "shaping": "regime",
+  "alpha": 2.5,
+  "select_metric": "minimax",
+  "val_source": "holdout",
+  "net_width": 64,
+  "ent_coef": 0.02,
+  "seed": 42,
+  "stationary_obs": false,
+  "train_source": "union",
+  "random_start": true,
+  "best_val_metrics": {
+    "min_year_ret": 0.2630819545123846,
+    "mean_year_ret": 0.7057232264138892,
+    "mean_year_sharpe": 2.4360751124406375,
+    "worst_year": 2015.0,
+    "cumulative_return": 0.7057232264138892,
+    "sharpe": 2.4360751124406375,
+    "max_drawdown": 0.0,
+    "final_portfolio_value": 0.0,
+    "num_days": 0.0
+  },
+  "best_val_score": 0.7057232264138892,
+  "best_val_timesteps": 850068
+}

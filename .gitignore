@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Reproducible heavy dependencies — fetched, never committed
+score_boost/data/            # market CSVs (HuggingFace: benstaf/nasdaq_2013_2023)
+**/official_repo_here/       # official FinRL env (setup_finrl_repo.py)
+
+# Training run artifacts (logs / scratch)
+*.log
+_*_out.txt
+_*_run.log
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# NOTE: members/**/saved_agent.zip (the ~1MB trained policy) is intentionally TRACKED.

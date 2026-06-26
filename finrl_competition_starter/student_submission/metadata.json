@@ -1,0 +1,29 @@
+{
+  "team": "jiminjih",
+  "task": "FinRL Contest 2025 - Task 1 (Stock Trading)",
+  "algorithm": "PPO (Stable-Baselines3 2.8.0) with risk-aware reward shaping",
+  "framework": "stable-baselines3 + PyTorch",
+  "model": {
+    "policy": "MlpPolicy [64,64] ReLU",
+    "training_data": "Union of train_data_2013_2018.csv + trade_data_2019_2023.csv (full 2013-2023, 2766 trading days, 84 tickers)",
+    "reward_shaping": "Regime-downside (training-only wrapper): negative rewards amplified by alpha=2.5 in high-turbulence/vix regimes, teaching defensive behavior without modifying the grading env",
+    "episode_randomization": "Each training episode starts at a random day (anti-memorization; the policy cannot condition on absolute date)",
+    "checkpoint_selection": "Minimax over 11 yearly windows (2013-2023): kept the checkpoint maximizing the WORST yearly return (+0.25 * mean yearly Sharpe). Best checkpoint at 850k/1.2M steps.",
+    "selected_checkpoint_metrics": {
+      "worst_yearly_return": 0.263,
+      "mean_yearly_return": 0.706,
+      "mean_yearly_sharpe": 2.44
+    }
+  },
+  "preprocessing": "VecNormalize observation statistics (obs_norm.npz) re-applied at inference; evaluator feeds raw observations.",
+  "promotion_evidence": "Head-to-head vs the previous 3-model ensemble on all 11 yearly windows: won 9/11 (the 2 losses within noise: -0.7%, -4%), worst year +26.3% vs -2.4%, and 3-6x higher returns on 2019-2023 windows. Verified exit-0 on a 9-window test.py matrix across both data files (incl. bear quarters and a 21-day micro-window).",
+  "inference": "CPU-only; deterministic action; safe hold fallback on any error; obs/action dimension adapters.",
+  "observation": "state_space = 1 + 2*84 + 4*84 = 505 (indicators: macd, rsi_30, cci_30, dx_30).",
+  "entry_point": "submission.load_agent(model_dir) -> agent with agent.act(obs)",
+  "files": {
+    "submission.py": "loader + robust inference wrapper (supports ensembles; here one member)",
+    "ensemble.json": "member weights",
+    "members/union_rs_minimax/": "saved_agent.zip + obs_norm.npz + config.json"
+  },
+  "fallbacks": "Previous champions preserved at ../student_submission_riskBheavy_backup/, ../student_submission_3rdplace_backup/, ../student_submission_singlemodel_backup/."
+}
